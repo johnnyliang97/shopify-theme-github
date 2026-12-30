@@ -16,6 +16,9 @@ async function open(hash, items = [], options = {}) {
     }
   };
   const posts = [];
+  const view = panel.querySelector('[data-view]');
+  const hiddenDuringRequests = [];
+  let redirectFallback;
   const codes = options.codes || [];
   let reads = 0;
   let ready;
@@ -25,11 +28,16 @@ async function open(hash, items = [], options = {}) {
     replace(url) { this.destination = url; }
   };
   const context = vm.createContext({
-    location, URLSearchParams, AbortController, setTimeout, clearTimeout, navigator: {},
+    location, URLSearchParams, AbortController, clearTimeout, navigator: {},
+    setTimeout(callback, delay) {
+      if (delay !== 2000) return setTimeout(callback, delay);
+      redirectFallback = callback;
+    },
     history: { replaceState(_, __, url) { location.href = url; } },
     window: { addEventListener() {}, Shopify: { routes: { root: '/fr/' } } },
     document: { querySelector: () => panel, addEventListener(_, fn) { ready = fn; } },
     async fetch(url, config) {
+      hiddenDuringRequests.push(view.hidden);
       if (config.method === 'GET') {
         reads++;
         if (options.failRead === reads) throw Error();
@@ -53,8 +61,24 @@ async function open(hash, items = [], options = {}) {
   ready?.();
   const settle = () => new Promise(resolve => setImmediate(resolve));
   await settle();
-  return { posts, location, reads, retry: elements['[data-retry]'], discount: elements['[data-discount]'], settle };
+  return { posts, location, reads, retry: elements['[data-retry]'], discount: elements['[data-discount]'], settle,
+    view, hiddenDuringRequests, simulateStalledRedirect: () => redirectFallback() };
 }
+
+test('View cart stays hidden through every request and retry until a fallback is needed', async () => {
+  assert.match(read('sections/share-cart.liquid'), /data-view hidden/);
+  const result = await open('#items=1:2,2:1&discount=VIP', [], { failRead: 2 });
+  assert.equal(result.view.hidden, false);
+  result.retry.click();
+  assert.equal(result.view.hidden, true);
+  await result.settle();
+  assert.ok(result.hiddenDuringRequests.every(Boolean));
+  assert.equal(result.location.destination, '/fr/cart');
+  assert.equal(result.view.hidden, true);
+  result.simulateStalledRedirect();
+  assert.equal(result.view.hidden, false);
+  assert.equal(result.view.href, '/fr/cart');
+});
 
 test('invalid links and other pages never read or write', async () => {
   for (const hash of ['', '#items=', '#items=1:1,1:2', '#items=1:2&items=2:1', '#items=1:2&price=1',
