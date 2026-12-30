@@ -2180,7 +2180,7 @@
         "id": "show_floating_chat_bubble",
         "label": "Show floating chat bubble",
         "info": "Displays the chat button in the bottom-right corner of the storefront.",
-        "default": false
+        "default": true
       },
       {
         "type": "paragraph",
