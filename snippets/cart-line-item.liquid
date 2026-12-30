@@ -171,7 +171,8 @@
               class="m-cart-item__option m:text-sm{% if item.product.has_only_default_variant %} m:hidden{% endif %}"
               data-cart-item-option
             >
-              <span class="m:font-medium">{{ option.name }}</span>: {{ option.value }}
+              {%- assign option_name = option.name | strip | downcase -%}
+              {% unless option_name == 'select size' %}<span class="m:font-medium">{{ option.name }}</span>: {% endunless %}{{ option.value }}
             </li>
           {%- endfor -%}
 
