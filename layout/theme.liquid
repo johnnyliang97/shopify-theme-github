@@ -128,7 +128,9 @@
       render 'script-tags'
       render 'cookie-banner'
       render 'custom-code-body'
-      render 'floating-chat-bubble'
+      if settings.show_floating_chat_bubble
+        render 'floating-chat-bubble'
+      endif
     -%}
 
     <script src="{{ 'product-quick-view.js' | asset_url }}" defer="defer"></script>

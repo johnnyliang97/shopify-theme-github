@@ -2176,6 +2176,13 @@
     "name": "Store contact",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "show_floating_chat_bubble",
+        "label": "Show floating chat bubble",
+        "info": "Displays the chat button in the bottom-right corner of the storefront.",
+        "default": false
+      },
+      {
         "type": "paragraph",
         "content": "[Watch tutorial](https://foxecom.link/H0hiW4)"
       },
