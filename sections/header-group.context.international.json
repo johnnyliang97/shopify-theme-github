@@ -23,6 +23,10 @@
             "message": "Free shipping for orders over A$500+",
             "message_link": "shopify://blogs/lestyle-spotlight/make-it-free-shipping"
           }
+        },
+        "item_NfNRRc": {
+          "disabled": true,
+          "settings": {}
         }
       },
       "block_order": [

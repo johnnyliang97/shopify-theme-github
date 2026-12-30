@@ -12,5 +12,19 @@
     "market": "europe"
   },
   "parent": "cart.json",
-  "sections": {}
+  "sections": {
+    "custom_liquid_KAWRc6": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "small_banner_9KYnnF",
+    "promotion_collection_MUn8dF",
+    "main",
+    "custom_liquid_KAWRc6",
+    "custom_content_UGFYDF",
+    "recent-viewed-products"
+  ]
 }

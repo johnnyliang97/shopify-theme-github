@@ -12,48 +12,12 @@
   "context": {
     "market": "au"
   },
-  "sections": {
-    "small_banner_efWcg": {
-      "type": "small-banner",
-      "disabled": false,
-      "settings": {
-        "header-1a7523a92639522b1f81ad1fd1636359": null,
-        "container": "container",
-        "header-bb81a7ecefc9543ecfdfc4a252a83612": null,
-        "background_color": "#b89b6f",
-        "background_image": null,
-        "background_overlay_opacity": 0,
-        "header-0c8a3d8bef51e7ff20c11f3b2e087e70": null,
-        "banner_image": "shopify://shop_images/lestyle-shopping-bag.jpg",
-        "image_width": 80,
-        "header-9ed45e7d66d6e6703b6f8a88bd6c6353": null,
-        "text_color": "#ffffff",
-        "header_text": "Make it Free Shipping",
-        "header_size": "h3",
-        "subheader_text": "<p>Enjoy free express shipping Australia-wide on orders over $300*.</p>",
-        "subheader_size": "text-small",
-        "header-45db324e3c3be9db75bbd4df84d9e2a8": null,
-        "button_text": "Find Out More",
-        "button_link": "shopify://blogs/lestyle-spotlight/make-it-free-shipping",
-        "button_font_size": 12,
-        "button_bg_color": "rgba(0,0,0,0)",
-        "button_text_color": "#ffffff",
-        "button_border_color": "#ffffff",
-        "header-f76e647612121d63fc48fdba9c8b8cec": null,
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "blocks": {},
-      "block_order": [],
-      "name": "Uber Delivery"
-    }
-  },
+  "sections": {},
   "order": [
     "small_banner_9KYnnF",
     "promotion_collection_MUn8dF",
     "main",
     "custom_liquid_KAWRc6",
-    "small_banner_efWcg",
     "custom_content_UGFYDF",
     "recent-viewed-products"
   ]

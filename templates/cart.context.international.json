@@ -24,71 +24,37 @@
       "block_order": [],
       "name": "Free shipping banner"
     },
-    "small_banner_HJ7HEh": {
-      "type": "small-banner",
-      "disabled": false,
-      "settings": {
-        "header-69de38b10ce044cd2a79e7575e8657d7": null,
-        "container": "container",
-        "header-662bc46060ee02a407c70cff36617067": null,
-        "background_color": "#b89b6f",
-        "background_image": null,
-        "background_overlay_opacity": 0,
-        "header-56d8d3ad536a766848126e5fabfa4143": null,
-        "banner_image": "shopify://shop_images/lestyle-shopping-bag.jpg",
-        "image_width": 80,
-        "header-33f88b13fdb04054efc9c670373d758f": null,
-        "text_color": "#ffffff",
-        "header_text": "Make it Free Shipping",
-        "header_size": "h3",
-        "subheader_text": "<p>Enjoy free express shipping now.</p>",
-        "subheader_size": "text-small",
-        "header-2e20634a4d07c4e3967060b94ea38471": null,
-        "button_text": "Find Out More",
-        "button_link": "shopify://blogs/lestyle-spotlight/make-it-free-shipping",
-        "button_font_size": 12,
-        "button_bg_color": "rgba(0,0,0,0)",
-        "button_text_color": "#ffffff",
-        "button_border_color": "#ffffff",
-        "header-6a47bf9dc3dfb0c17421f52fc25038b6": null,
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "blocks": {},
-      "block_order": [],
-      "name": "Free shipping"
-    },
     "custom_content_7UDnpb": {
       "type": "custom-content",
       "disabled": false,
       "settings": {
-        "paragraph-db140f629be86fef37c62627567a181f": null,
-        "header-f6498690d3668372f55a2981495c7876": null,
+        "paragraph-be916d6175aace64574ce1d92877e978": null,
+        "header-60c2ee545ba628a6d9dab82313a0166d": null,
         "heading": "",
         "heading_size": "h3",
         "subheading": "",
         "description": "",
         "header_alignment": "center",
-        "header-c5e55b04b087a350d95e6457e5b36aa4": null,
+        "header-58f08ece7e7a4be6383ed9bad234c7e4": null,
         "container": "container",
         "color_scheme": "",
         "content_color_scheme": "",
-        "header-96423c0ff432d6cba22fdb0d79cc0fb0": null,
+        "header-7724a20e3995faa967fe2851f3f22407": null,
         "background_image": null,
         "background_image_mobile": null,
         "enable_parallax": false,
         "parallax_direction": "vertical",
-        "header-ac7a0d358efb64db3ec39d2136898ad9": null,
+        "header-76229f9c1693091e2095f50580986903": null,
         "gap": 30,
         "gap_mobile": 16,
-        "header-2ae68c77f96b6075fc662371c14572c1": null,
+        "header-77e32fb95366ffbf70a48e46f1bebff6": null,
         "use_scroll_mobile": false,
-        "header-8f746dc588f778cdfa4bb9cce861a4a4": null,
+        "header-c4f3e4e3f16f1632cc7763bcd6e64c4f": null,
         "padding_top": 20,
         "padding_bottom": 20,
-        "header-6f856af3a5947b7469d170e458b609f8": null,
+        "header-ebde791d34a0aeb4399082c091258f7e": null,
         "enable_preload_image": false,
-        "header-2cfd8592e7408ec5489e4fa2337c804f": null,
+        "header-f86c4014a142d9f6f7eac7f30ff4e33c": null,
         "custom_class": ""
       },
       "blocks": {
@@ -98,9 +64,9 @@
           "settings": {
             "custom_liquid": "<div style=\"max-width: 100%; margin: 20px auto; padding: 0; font-family: Arial, sans-serif;\">\n\n  <!-- Header & Text -->\n  <div style=\"margin-bottom: 20px;\">\n    <h3 style=\"margin: 0 0 8px 0;\">Need Help？</h3>\n    <p style=\"margin: 0; font-size: 14px; color: #555;\">\n      Got questions on sizing, styles, or new arrivals? Send us a message now!\n    </p>\n  </div>\n\n  <!-- Button Row -->\n  <div class=\"m-help-actions\">\n\n    <!-- Instagram Button -->\n    <a href=\"https://ig.me/m/lestyleboutique\" target=\"_blank\" rel=\"noopener\" class=\"m-button m-button--secondary\">\n      <img src=\"https://img.icons8.com/?size=100&id=85154&format=png&color=ffffff\" alt=\"\" width=\"20\" height=\"20\">\n      Instagram\n    </a>\n\n    <!-- WhatsApp Button -->\n    <a href=\"https://wa.me/+61492266452\" target=\"_blank\" rel=\"noopener\" class=\"m-button m-button--secondary\">\n      <img src=\"https://img.icons8.com/?size=100&id=62855&format=png&color=ffffff\" alt=\"\" width=\"20\" height=\"20\">\n      WhatsApp\n    </a>\n\n  </div>\n\n</div>",
             "width": "100%",
-            "header-7968320a09512910f6c2ec9a6e84ca78": null,
+            "header-40bc4eddc93426aee50ad8dcc3a6fcc1": null,
             "block_custom_class": "",
-            "header-99bc1abe94ec99d1942c246254910d18": null,
+            "header-f4508b7f266fa3f31b01b6f3a1deb5d4": null,
             "animations": "inherit"
           }
         }
@@ -109,6 +75,11 @@
         "liquid_DUcVg4"
       ],
       "name": "Contact"
+    },
+    "custom_liquid_KAWRc6": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
     }
   },
   "order": [
@@ -116,7 +87,6 @@
     "custom_liquid_i6Nt3",
     "main",
     "custom_liquid_KAWRc6",
-    "small_banner_HJ7HEh",
     "custom_content_7UDnpb",
     "recent-viewed-products"
   ]
