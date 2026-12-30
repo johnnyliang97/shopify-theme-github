@@ -9,7 +9,6 @@ if (!customElements.get("m-cart-addons")) {
         addressForm: '[data-address="root"]',
         shippingMessage: ".m-cart-addon__shipping-rate",
         cartDiscountCode: '[name="discount"]',
-        cartDiscountCodeNoti: "[data-discount-noti]",
         cartNote: '[name="note"]',
         saveAddonButton: ".m-cart-addon--save",
         closeAddonButton: ".m-cart-addon--close",
@@ -40,7 +39,7 @@ if (!customElements.get("m-cart-addons")) {
     }
 
     init() {
-      const { cartDiscountCode, cartDiscountCodeNoti, devliveryTime } = this.domNodes;
+      const { cartDiscountCode, devliveryTime } = this.domNodes;
       addEventDelegate({
         selector: this.selectors.triggerAddonButton,
         context: this,
@@ -90,9 +89,6 @@ if (!customElements.get("m-cart-addons")) {
         const code = localStorage.getItem(this.discountCodeKey);
         if (code) {
           cartDiscountCode.value = code;
-          if (cartDiscountCodeNoti) {
-            cartDiscountCodeNoti.style.display = "inline";
-          }
         }
       }
       if (devliveryTime) {
@@ -217,16 +213,12 @@ if (!customElements.get("m-cart-addons")) {
         selector: this.selectors.saveAddonButton,
         handler: (event, target) => {
           event.preventDefault();
-          const { cartDiscountCode, cartDiscountCodeNoti, devliveryTime } = this.domNodes;
+          const { cartDiscountCode, devliveryTime } = this.domNodes;
           if (target.dataset.action === "coupon" && cartDiscountCode) {
             const code = cartDiscountCode.value;
             localStorage.setItem(this.discountCodeKey, code);
             
             if (code !== "") {
-              if (cartDiscountCodeNoti) {
-                cartDiscountCodeNoti.style.display = "inline";
-              }
-              
               // Apply discount to session
               fetch(`${this.rootUrl}discount/${code}`).then(() => {
                 if (window.MinimogTheme && window.MinimogTheme.Notification) {
@@ -244,9 +236,6 @@ if (!customElements.get("m-cart-addons")) {
                 this.close(event);
               });
             } else {
-              if (cartDiscountCodeNoti) {
-                cartDiscountCodeNoti.style.display = "none";
-              }
               this.close(event);
             }
           }
@@ -284,4 +273,34 @@ if (!customElements.get("m-cart-addons")) {
     }
   }
   customElements.define("m-cart-addons", MCartAddons);
+}
+
+// Minimog replaces both cart footers on cart changes, reconnecting the badge
+// with a fresh, discounted total in Shopify's presentment currency.
+if (!customElements.get("m-cart-shipping")) {
+  customElements.define("m-cart-shipping", class extends HTMLElement {
+    connectedCallback() {
+      const { currency, thresholdAud, total, remaining, unlocked } = this.dataset;
+      const market = window.Shopify?.currency;
+      const rate = currency === "AUD" ? 1 : Number(market?.rate);
+      if (market?.active !== currency || !Number.isFinite(rate) || rate <= 0) return;
+
+      const money = new Intl.NumberFormat(document.documentElement.lang || undefined, {
+        style: "currency", currency, currencyDisplay: "code"
+      });
+      // Liquid uses hundredths even for currencies without decimals (e.g. JPY).
+      // Round up to a spendable unit instead of suggesting an insufficient amount.
+      const scale = 10 ** money.resolvedOptions().maximumFractionDigits;
+      const target = Math.ceil(Number(thresholdAud) * rate * scale - 1e-8);
+      const spent = Math.round(Number(total) * scale / 100);
+      if (!(target > 0) || !Number.isFinite(spent)) return;
+      const reached = spent >= target;
+      this.querySelector("[data-shipping-message]").textContent = reached
+        ? unlocked
+        : remaining.replace("[amount]", money.format((target - spent) / scale));
+      this.toggleAttribute("data-reached", reached);
+      this.style.setProperty("--shipping-progress", Math.min(100, spent / target * 100) + "%");
+      this.hidden = false;
+    }
+  });
 }
