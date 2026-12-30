@@ -215,6 +215,13 @@
               </button>
             </div>
             {%- if additional_checkout_buttons -%}
+              <style>
+                /* PayPal's 150px minimum exceeds its slot in a three-wallet row. */
+                #MinimogCart .additional-checkout-buttons shopify-paypal-button .paypal-buttons {
+                  min-width: 0;
+                  width: 100%;
+                }
+              </style>
               <div class="additional-checkout-buttons m:w-full">
                 {{ content_for_additional_checkout_buttons }}
               </div>

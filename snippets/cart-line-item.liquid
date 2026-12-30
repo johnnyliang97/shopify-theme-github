@@ -132,13 +132,13 @@
 >
   <div class="m-cart__column m-cart__column--product">
     <div class="m-cart-item__product">
-      <div class="m-cart-item__image m:blocks-radius-md">
+      <a class="m-cart-item__image m:blocks-radius-md" href="{{ item.url | escape }}" aria-label="{{ item.product.title | escape }}">
         {%- if item.image -%}
           {% render 'responsive-image', image: item.image, wrapper_class: 'm-cart-item__image' %}
         {%- else -%}
           {{- 'image' | placeholder_svg_tag: 'm-placeholder-svg' -}}
         {%- endif -%}
-      </div>
+      </a>
 
       <div class="m-cart-item__info">
         <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
