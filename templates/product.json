@@ -22,7 +22,6 @@
     },
     "small_banner_MMHKfV": {
       "type": "small-banner",
-      "disabled": true,
       "custom_css": [
         ".small-banner-text-content {align-items: center;}"
       ],
@@ -34,9 +33,9 @@
         "background_overlay_opacity": 50,
         "image_width": 150,
         "text_color": "#ffffff",
-        "header_text": "OUTLET EXTRA 20% OFF",
+        "header_text": "OUTLET EXTRA 10% OFF",
         "header_size": "h4",
-        "subheader_text": "<p><a href=\"/collections/lestyle-outlet\" title=\"Outlet\">Use code <strong>OUTLET20</strong> to enjoy extra 20% Off on Outlet items. Shop the Outlet now.</a></p>",
+        "subheader_text": "<p><a href=\"/collections/lestyle-outlet\" title=\"Outlet\">Use code <strong>OUTLET10</strong> to enjoy extra 10% Off on Outlet items. Shop the Outlet now.</a></p>",
         "subheader_size": "text-small",
         "button_text": "",
         "button_link": "",
@@ -88,6 +87,7 @@
         "countdown_DaUnwy",
         "button_mYNcwC"
       ],
+      "disabled": true,
       "name": "Promotion countdown timer",
       "settings": {
         "container": "container-fluid",
