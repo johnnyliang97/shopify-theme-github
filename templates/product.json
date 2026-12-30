@@ -20,6 +20,34 @@
         "animations": "inherit"
       }
     },
+    "small_banner_MMHKfV": {
+      "type": "small-banner",
+      "custom_css": [
+        ".small-banner-text-content {align-items: center;}"
+      ],
+      "name": "Small Banner",
+      "settings": {
+        "container": "container",
+        "background_color": "#000000",
+        "background_image": "shopify://shop_images/boxing-day-26-hyperbloom-gradient-bg_Medium_1.webp",
+        "background_overlay_opacity": 50,
+        "image_width": 150,
+        "text_color": "#ffffff",
+        "header_text": "OUTLET EXTRA 20% OFF",
+        "header_size": "h4",
+        "subheader_text": "<p><a href=\"/collections/lestyle-outlet\" title=\"Outlet\">Use code <strong>OUTLET20</strong> to enjoy extra 20% Off on Outlet items. Shop the Outlet now.</a></p>",
+        "subheader_size": "text-small",
+        "button_text": "",
+        "button_link": "",
+        "custom_button_typography": false,
+        "button_font_size": 14,
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#000000",
+        "button_border_color": "#ffffff",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "promotion_countdown_timer_6iBeRP": {
       "type": "promotion-countdown-timer",
       "blocks": {
@@ -59,6 +87,7 @@
         "countdown_DaUnwy",
         "button_mYNcwC"
       ],
+      "disabled": true,
       "name": "Promotion countdown timer",
       "settings": {
         "container": "container-fluid",
@@ -71,43 +100,6 @@
         "padding_bottom": 50,
         "custom_class": "",
         "animations": "inherit"
-      }
-    },
-    "small_banner_bN6CQH": {
-      "type": "small-banner",
-      "disabled": true,
-      "custom_css": [
-        ".small-banner-text-content {align-items: center;}"
-      ],
-      "name": "Small Banner",
-      "settings": {
-        "container": "container",
-        "background_color": "#000000",
-        "background_image": "shopify://shop_images/blurry-abstract-photo-of-glass-bottles.jpg",
-        "background_overlay_opacity": 50,
-        "image_width": 150,
-        "text_color": "#ffffff",
-        "header_text": "OUTLET EXTRA 10% OFF",
-        "header_size": "h4",
-        "subheader_text": "<p><a href=\"/collections/lestyle-outlet\" title=\"Outlet\">Use code <strong>OUTLET10 </strong>to enjoy extra 10% Off on Outlet items. Shop the Outlet now.</a></p>",
-        "subheader_size": "text-small",
-        "button_text": "",
-        "button_link": "",
-        "custom_button_typography": false,
-        "button_font_size": 14,
-        "button_bg_color": "#ffffff",
-        "button_text_color": "#000000",
-        "button_border_color": "#ffffff",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "custom_liquid_CGcdp7": {
-      "type": "custom-liquid",
-      "name": "Custom liquid",
-      "settings": {
-        "custom_liquid": "",
-        "custom_class": ""
       }
     },
     "main": {
@@ -561,9 +553,8 @@
   },
   "order": [
     "breadcrumb",
+    "small_banner_MMHKfV",
     "promotion_countdown_timer_6iBeRP",
-    "small_banner_bN6CQH",
-    "custom_liquid_CGcdp7",
     "main",
     "product-details-tabs",
     "custom_liquid_zrgkke",

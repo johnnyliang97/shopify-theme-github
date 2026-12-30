@@ -47,6 +47,7 @@
         "countdown_MayHeG",
         "button_YCEMTV"
       ],
+      "disabled": true,
       "name": "Promotion countdown timer",
       "settings": {
         "container": "container-fluid",
@@ -67,27 +68,27 @@
         "tab_iUFWPP": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/825320655_18127313848868527_2629761111224467597_n.jpg",
+            "image": "shopify://shop_images/lestyle-model-casablance-mens_1.webp",
             "heading": "Mens",
-            "subheading": "<p>Explore new collections from <strong>Marcelo Burlon</strong></p>",
+            "subheading": "<p>Explore new collections from <strong>Casablanca</strong></p>",
             "link": "shopify://collections/mens"
           }
         },
         "tab_FRQYjz": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/lestyle_product_image_21102026_310008_6a81e6ff-e83a-4079-9713-83a255a087cf.png",
+            "image": "shopify://shop_images/lestyle-model-5.webp",
             "heading": "Womens",
-            "subheading": "<p>Explore <strong>Versace Jeans Couture</strong> new collection</p>",
+            "subheading": "<p>Explore <strong>Roberto Cavalli</strong> new collection</p>",
             "link": "shopify://collections/womens"
           }
         },
         "tab_kH7myU": {
           "type": "tab",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-kids-palm-angels_1.png",
+            "image": "shopify://shop_images/lestyle-model-fendi-baby-kids_1.webp",
             "heading": "Junior",
-            "subheading": "<p>Shop new collections from <strong>Palm Angels</strong></p>",
+            "subheading": "<p>Shop new collections from <strong>Fendi</strong></p>",
             "link": "shopify://collections/kids"
           }
         },
@@ -268,11 +269,24 @@
     "custom_card_carousel_HeykPg": {
       "type": "custom-card-carousel",
       "blocks": {
+        "card_BfVQWe": {
+          "type": "card",
+          "name": "Card",
+          "settings": {
+            "image": "shopify://shop_images/lestyle-model-versace-bathrobe_1.webp",
+            "header_text": "Bathrobes",
+            "subheader_text": "Versace, Roberto Cavalli",
+            "link": "shopify://collections/home-collection-bathrobes",
+            "label_text": "Just Restocked",
+            "label_color": "#c19967",
+            "button_text": ""
+          }
+        },
         "card_dtFdem": {
           "type": "card",
           "name": "Card",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-versace-kids-dresses-skirts.webp",
+            "image": "shopify://shop_images/lestyle-model-versace-palm-angels-kids-teen.webp",
             "header_text": "Teens",
             "subheader_text": "Sizes from 12 year",
             "link": "shopify://collections/kids-teens",
@@ -285,24 +299,11 @@
           "type": "card",
           "name": "Card",
           "settings": {
-            "image": "shopify://shop_images/lestyle-model-mens1-dsquared2_1.webp",
+            "image": "shopify://shop_images/lestyle-model-casablance-mens1_1.webp",
             "header_text": "Mens New Arrivals",
-            "subheader_text": "Marcelo Burlon, Dsquared2, Gran Sasso and more",
+            "subheader_text": "Marcelo Burlon, Dsquared2, Casablanca and more",
             "link": "shopify://collections/mens-new-arrivals",
             "label_text": "New",
-            "label_color": "#c19967",
-            "button_text": ""
-          }
-        },
-        "card_BfVQWe": {
-          "type": "card",
-          "name": "Card",
-          "settings": {
-            "image": "shopify://shop_images/lestyle-model-womens-versace-bathrobe1.webp",
-            "header_text": "Bathrobes",
-            "subheader_text": "Versace, Roberto Cavalli",
-            "link": "shopify://collections/home-collection-bathrobes",
-            "label_text": "",
             "label_color": "#c19967",
             "button_text": ""
           }
@@ -348,9 +349,9 @@
         }
       },
       "block_order": [
+        "card_BfVQWe",
         "card_dtFdem",
         "card_Qc7zEM",
-        "card_BfVQWe",
         "card_jVynpa",
         "card_cfERde",
         "card_KJmxxY"
@@ -523,7 +524,7 @@
         "title_size": "h2",
         "title_image_width_desktop": 310,
         "title_image_width_mobile": 270,
-        "subheader_text": "<p><strong>50% to 70% OFF</strong> Designer Outlet Sale. Online-Only.</p>",
+        "subheader_text": "<p><strong>50-70% OFF</strong> Designer Outlet Sale. Online-Only.</p>",
         "subheader_size": "text-base",
         "custom_button_typography": false,
         "button_font_size": 15,
@@ -535,8 +536,8 @@
     "latest_blog_post_znM7Na": {
       "type": "latest-blog-post",
       "custom_css": [
-        "@media (max-width: 767px) {.ls-latest__media {width: 100vw; margin-inline: calc(50% - 50vw);}}",
-        "@media (min-width: 768px) {.m-section-py {padding-bottom: 0;}}"
+        "@media (max-width: 767px) {.ls-latest__media {width: 100vw; margin-inline: calc(50% - 50vw); }}",
+        "@media (min-width: 768px) {.m-section-py {padding-bottom: 0; }}"
       ],
       "name": "Latest blog post",
       "settings": {
@@ -559,7 +560,7 @@
         "button_nikdFN": {
           "type": "button",
           "settings": {
-            "label": "Get Direction",
+            "label": "Shop In-Store",
             "link": "https://www.google.com/maps/dir//Le%20Style%20Boutique,%20136%20Little%20Collins%20St,%20Melbourne%20VIC%203000?_kx=pJplwezUd6TK8nyW23E9MA.S2PeRu",
             "button_style": "m-button--white"
           }
@@ -589,12 +590,12 @@
         "background_image": "shopify://shop_images/lestyle-storefront1.webp",
         "text_color": "#b7b7b7",
         "content_alignment": "flex-start",
-        "title_text": "Born in Melbourne",
+        "title_text": "About Lestyle",
         "title_size": "h2",
         "title_image_width_desktop": 260,
         "title_image_width_mobile": 270,
-        "subheader_text": "<p>Founded in Melbourne, Lestyle Boutique is a premium luxury designer outlet curating authentic high-end European fashion and accessories. With a flagship boutique on Little Collins Street and a growing online presence, we bring Versace, Balmain, Givenchy, Moschino, and more.</p>",
-        "subheader_size": "text-sm",
+        "subheader_text": "<p>Founded in Melbourne, Lestyle Boutique is a premium luxury designer outlet curating authentic high-end European fashion and accessories. With a flagship boutique at 136 Little Collins Street and a growing online presence, we bring Versace, Balmain, Givenchy, Moschino, and more.</p>",
+        "subheader_size": "text-base",
         "custom_button_typography": false,
         "button_font_size": 15,
         "button_font_weight": 600,

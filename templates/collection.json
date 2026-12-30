@@ -11,7 +11,6 @@
   "sections": {
     "small_banner_jgiHwQ": {
       "type": "small-banner",
-      "disabled": true,
       "custom_css": [
         ".small-banner-text-content {align-items: center;}"
       ],
@@ -19,13 +18,13 @@
       "settings": {
         "container": "container",
         "background_color": "#000000",
-        "background_image": "shopify://shop_images/bg.webp",
+        "background_image": "shopify://shop_images/boxing-day-26-hyperbloom-gradient-bg_Medium_1.webp",
         "background_overlay_opacity": 50,
         "image_width": 150,
         "text_color": "#ffffff",
-        "header_text": "OUTLET EXTRA 10% OFF",
+        "header_text": "OUTLET EXTRA 20% OFF",
         "header_size": "h4",
-        "subheader_text": "<p><a href=\"/collections/lestyle-outlet\" title=\"Outlet\">Use code <strong>OUTLET10 </strong>to enjoy extra 10% Off on Outlet items. Shop the Outlet now.</a></p>",
+        "subheader_text": "<p><a href=\"/collections/lestyle-outlet\" title=\"Outlet\">Use code <strong>OUTLET20</strong> to enjoy extra 20% Off on Outlet items. Shop the Outlet now.</a></p>",
         "subheader_size": "text-small",
         "button_text": "",
         "button_link": "",
@@ -77,6 +76,7 @@
         "countdown_CgeP47",
         "button_FE4Up9"
       ],
+      "disabled": true,
       "name": "Promotion countdown timer",
       "settings": {
         "container": "container-fluid",
