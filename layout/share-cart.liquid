@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | escape }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ page.title | escape }} – {{ shop.name | escape }}</title>
+    {% unless request.design_mode %}
+      <script>
+        // Capture once in a closure, before Shopify or app scripts can read the URL.
+        (() => {
+          if (!location.pathname.replace(/\/$/, '').endsWith('/pages/share-cart')) return;
+          function capture() {
+            const params = location.hash.length <= 4096 && !/%(?![0-9a-f]{2})/i.test(location.hash)
+              ? new URLSearchParams(location.hash.slice(1))
+              : null;
+            if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
+            return params;
+          }
+          const params = capture();
+          document.addEventListener('DOMContentLoaded', () => window.startLeStyleShareCart?.(params), { once: true });
+          window.addEventListener('hashchange', () => {
+            const next = capture();
+            const panel = document.querySelector('[data-share-cart]');
+            if (!panel || panel.dataset.busy) return;
+            delete panel.dataset.started;
+            window.startLeStyleShareCart?.(next);
+          });
+        })();
+      </script>
+      <script src="{{ 'share-cart.js' | asset_url }}" defer></script>
+    {% endunless %}
+    {{ content_for_header }}
+    {{ 'main.css' | asset_url | stylesheet_tag }}
+    <style>
+      .share-cart { max-width: 38rem; margin: 10vh auto; padding: 1.5rem; overflow-wrap: anywhere; font: 1rem/1.6 system-ui, sans-serif; }
+      .share-cart h1 { font: 500 1.75rem/1.3 system-ui, sans-serif; }
+      .share-cart p { margin: 1rem 0; }
+      .share-cart a { text-decoration: underline; display: inline-block; padding: .8rem 1rem .8rem 0; }
+      .share-cart button { background: #202020; color: white; padding: .8rem 1rem; cursor: pointer; }
+      .share-cart [hidden] { display: none; }
+      .share-cart :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main class="share-cart">{{ content_for_layout }}</main>
+  </body>
+</html>
