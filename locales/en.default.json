@@ -159,7 +159,7 @@
       "estimate_shipping_button": "Calculate",
       "note_title": "Add note for your order",
       "shipping_remaining": "Spend {{ amount }} more for free shipping",
-      "shipping_unlocked": "You qualify for free shipping",
+      "shipping_unlocked": "Eligible for free shipping",
       "cancel": "Cancel",
       "save": "Save",
       "zipcode_validate": "Zip code can't be blank",
@@ -409,6 +409,7 @@
       "increase_quantity": "Increase quantity of {{ title }} by one",
       "quantity_input_label": "Quantity for {{ product }}",
       "include_taxes": "",
+      "import_duties_notice": "Import taxes and duties calculated at checkout",
       "price": {
         "from_price_html": "From {{ price }}",
         "regular_price": "Regular price",

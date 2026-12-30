@@ -109,6 +109,11 @@
             sale_badge_type: block.settings.sale_badge_type
           %}
         </div>
+        {%- if template.name == 'product' and is_featured != true and block.settings.show_import_duties_notice -%}
+          <p class="m-product-import-duties m:text-sm m:text-color-subtext" style="margin-top: 4px;">
+            {{ 'products.product.import_duties_notice' | t }}
+          </p>
+        {%- endif -%}
         {%- if shop.taxes_included -%}
           <div class="m-product-tax">
             {{ 'products.product.include_taxes' | t }}
