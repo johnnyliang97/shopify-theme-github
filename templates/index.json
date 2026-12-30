@@ -20,7 +20,7 @@
             "subheading_size": "h5",
             "heading": "BOXING DAY",
             "heading_size": "h2",
-            "text": "<p>6 days only sale</p>"
+            "text": "<p>Ends in 24 hours</p>"
           }
         },
         "countdown_MayHeG": {
@@ -47,7 +47,6 @@
         "countdown_MayHeG",
         "button_YCEMTV"
       ],
-      "disabled": true,
       "name": "Promotion countdown timer",
       "settings": {
         "container": "container-fluid",
