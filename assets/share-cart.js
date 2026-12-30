@@ -78,9 +78,11 @@
       cart.codes.some((entry) => matches(entry) && entry.applicable === true) };
   }
 
+  let redirectFallback;
   window.startLeStyleShareCart = (params) => {
     const panel = document.querySelector('[data-share-cart]');
     if (!panel || panel.dataset.started || window.Shopify?.designMode) return;
+    clearTimeout(redirectFallback);
     panel.dataset.started = 'true';
     const status = panel.querySelector('[data-status]');
     const discount = panel.querySelector('[data-discount]');
@@ -89,6 +91,7 @@
     function showMessage(message) {
       delete panel.dataset.loading;
       status.textContent = message;
+      view.hidden = false;
     }
     retry.hidden = true;
     retry.onclick = null;
@@ -140,6 +143,8 @@
       } else if (!verified) {
         showMessage('Your cart is ready.');
       } else {
+        // Give the automatic redirect priority, but only after final verification.
+        redirectFallback = setTimeout(() => showMessage('Your cart is ready.'), 2000);
         location.replace(cartUrl);
       }
     }
@@ -147,6 +152,7 @@
     async function run() {
       if (panel.dataset.busy) return;
       panel.dataset.busy = 'true';
+      view.hidden = true;
       retry.hidden = true;
       panel.dataset.loading = 'true';
       discount.hidden = true;

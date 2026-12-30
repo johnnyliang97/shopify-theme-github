@@ -1,9 +1,12 @@
 {% if template.name == 'page' and template.suffix == 'share-cart' %}
   <div data-share-cart data-loading>
     <p role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-status>Loading your cart…</p>
-    <noscript><p>Enable JavaScript and reopen the link.</p></noscript>
+    <noscript>
+      <p>Enable JavaScript and reopen the link.</p>
+      <a href="{{ routes.cart_url | escape }}">View cart</a>
+    </noscript>
     <p data-discount hidden></p>
-    <a href="{{ routes.cart_url | escape }}" data-view>View cart</a>
+    <a href="{{ routes.cart_url | escape }}" data-view hidden>View cart</a>
     <button type="button" data-retry hidden>Retry Missing Items</button>
   </div>
 {% endif %}

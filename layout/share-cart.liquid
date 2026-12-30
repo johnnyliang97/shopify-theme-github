@@ -18,7 +18,15 @@
             return params;
           }
           const params = capture();
-          document.addEventListener('DOMContentLoaded', () => window.startLeStyleShareCart?.(params), { once: true });
+          document.addEventListener('DOMContentLoaded', () => {
+            if (window.startLeStyleShareCart) return window.startLeStyleShareCart(params);
+            // The deferred asset failed to load; no cart requests were started.
+            const panel = document.querySelector('[data-share-cart]');
+            if (!panel) return;
+            delete panel.dataset.loading;
+            panel.querySelector('[data-status]').textContent = 'We couldn’t load your cart.';
+            panel.querySelector('[data-view]').hidden = false;
+          }, { once: true });
           window.addEventListener('hashchange', () => {
             const next = capture();
             const panel = document.querySelector('[data-share-cart]');
