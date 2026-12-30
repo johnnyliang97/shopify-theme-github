@@ -86,20 +86,24 @@
     const discount = panel.querySelector('[data-discount]');
     const view = panel.querySelector('[data-view]');
     const retry = panel.querySelector('[data-retry]');
+    function showMessage(message) {
+      delete panel.dataset.loading;
+      status.textContent = message;
+    }
     retry.hidden = true;
     retry.onclick = null;
     discount.hidden = true;
     const root = window.Shopify?.routes?.root;
     if (!root || !root.startsWith('/') || !root.endsWith('/') ||
         location.pathname.replace(/\/$/, '') !== root + 'pages/share-cart') {
-      status.textContent = 'Please open the original Share Cart link.';
+      showMessage('Open the original cart link.');
       return;
     }
     const cartUrl = root + 'cart';
     view.href = cartUrl;
     const link = parseLink(params);
     if (!link) {
-      status.textContent = 'This link is incomplete or invalid. Ask for a new Share Cart link. Your cart was not changed.';
+      showMessage('This cart link is invalid.');
       return;
     }
 
@@ -121,22 +125,21 @@
       if (code) {
         ({ cart, verified } = await applyCode(root, cart, code));
         if (!verified) {
-          discount.textContent = 'We couldn’t confirm this discount. Check existing codes before entering it manually at checkout: ' + code;
+          discount.textContent = 'Discount not verified. Try at checkout: ' + code;
           discount.hidden = false;
         }
       }
-      const missing = [];
+      let missing = 0;
       for (const [id, target] of targets) {
         const shortfall = target - (cart.quantities.get(id) || 0);
-        if (shortfall > 0) missing.push('Variant ' + id + ': ' + shortfall + ' missing');
+        if (shortfall > 0) missing += shortfall;
       }
-      if (missing.length) {
-        status.textContent = 'Some items may be unavailable. ' + missing.join('; ') + '.';
+      if (missing) {
+        showMessage(missing === 1 ? '1 item couldn’t be added.' : missing + ' items couldn’t be added.');
         retry.hidden = false;
       } else if (!verified) {
-        status.textContent = 'All requested items are in your cart. Please review the discount.';
+        showMessage('Your cart is ready.');
       } else {
-        status.textContent = 'Your cart is ready. Opening it now…';
         location.replace(cartUrl);
       }
     }
@@ -145,22 +148,21 @@
       if (panel.dataset.busy) return;
       panel.dataset.busy = 'true';
       retry.hidden = true;
-      view.hidden = true;
+      panel.dataset.loading = 'true';
       discount.hidden = true;
-      status.textContent = 'Checking your cart and adding missing items…';
+      status.textContent = 'Loading your cart…';
       try {
         // Serialize separate share links in browsers that support Web Locks.
         if (navigator.locks) await navigator.locks.request('lestyle-share-cart', merge);
         else await merge();
       } catch {
-        status.textContent = 'We couldn’t verify your cart. Check your connection and review the cart before retrying.';
+        showMessage('We couldn’t check your cart.');
         if (code) {
-          discount.textContent = 'Discount not verified. Keep this code for checkout: ' + code;
+          discount.textContent = 'Discount not verified. Try at checkout: ' + code;
           discount.hidden = false;
         }
         retry.hidden = false;
       } finally {
-        view.hidden = false;
         delete panel.dataset.busy;
       }
     }

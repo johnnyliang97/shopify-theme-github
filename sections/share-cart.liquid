@@ -1,15 +1,9 @@
 {% if template.name == 'page' and template.suffix == 'share-cart' %}
-  <div data-share-cart>
-    <h1>{{ page.title | escape }}</h1>
-    <p role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-status>
-      {% if request.design_mode %}
-        Cart updates are off in the theme editor.
-      {% else %}
-        This link needs JavaScript. If nothing happens, enable JavaScript and reopen the original link.
-      {% endif %}
-    </p>
+  <div data-share-cart data-loading>
+    <p role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-status>Loading your cart…</p>
+    <noscript><p>Enable JavaScript and reopen the link.</p></noscript>
     <p data-discount hidden></p>
-    <a href="{{ routes.cart_url | escape }}" data-view>View Cart</a>
+    <a href="{{ routes.cart_url | escape }}" data-view>View cart</a>
     <button type="button" data-retry hidden>Retry Missing Items</button>
   </div>
 {% endif %}
