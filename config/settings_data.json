@@ -132,10 +132,10 @@
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": false,
         "settings": {
-          "greeting_message": "Welcome to Lestyle Boutique. How may we assist you today?\n\nFor personalised assistance, please contact our team via Instagram DM @lestyleboutique or WhatsApp +61 492 266 452.",
+          "greeting_message": "",
           "show_featured_products": false,
           "featured_products": [],
-          "background_color": "#FFFFFF",
+          "background_color": "#ffffff",
           "font_color": "#000000",
           "agent_invert_activator_colors": true,
           "button_color": "#000000",
