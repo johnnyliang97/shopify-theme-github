@@ -77,7 +77,7 @@
           data-selected-value="{{ option.selected_value }}"
           class="m-product-option__inner"
         >
-          <div class="m-product-option--label">
+          <div class="m-product-option--label{% if template.name == 'product' and show_lestyle_size_guide %} m:visually-hidden{% endif %}">
             <label class="option-label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
               <span class="option-label--title">{{ option_label }}:</span>
               <span class="option-label--selected">{{ option.selected_value }}</span>
