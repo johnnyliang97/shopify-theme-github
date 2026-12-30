@@ -71,13 +71,15 @@
       }
       .share-cart p { margin: 0; }
       .share-cart [data-status] { font-size: 1.25rem; font-weight: 500; }
+      .share-cart [data-loading-note] { display: none; margin-top: .5rem; font-size: .875rem; color: #555; }
+      .share-cart [data-loading] [data-loading-note] { display: block; }
       .share-cart [data-discount] { margin-top: .75rem; }
       .share-cart a { color: #555; display: inline-block; padding: .75rem; font-size: .875rem; text-underline-offset: .22em; }
       .share-cart button { display: block; margin: .5rem auto 0; background: #202020; color: white; border: none; font: inherit; padding: .8rem 1rem; cursor: pointer; }
       .share-cart [hidden] { display: none; }
       .share-cart :focus-visible { outline: 2px solid #202020; outline-offset: 4px; }
     </style>
-    <noscript><style>.share-cart [data-loading]::before, .share-cart [data-status] { display: none; }</style></noscript>
+    <noscript><style>.share-cart [data-loading]::before, .share-cart [role="status"] { display: none; }</style></noscript>
   </head>
   <body>
     <main class="share-cart">{{ content_for_layout }}</main>

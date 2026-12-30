@@ -1,6 +1,9 @@
 {% if template.name == 'page' and template.suffix == 'share-cart' %}
   <div data-share-cart data-loading>
-    <p role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-status>Loading your cart…</p>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <p tabindex="-1" data-status>Loading your cart…</p>
+      <p data-loading-note>Please don’t refresh or close this page.</p>
+    </div>
     <noscript>
       <p>Enable JavaScript and reopen the link.</p>
       <a href="{{ routes.cart_url | escape }}">View cart</a>
