@@ -7,17 +7,6 @@
   assign current_collection = collections[section.settings.collection]
   assign items_per_row = section.settings.items_per_row
   assign product_to_show = section.settings.product_to_show | default: 8
-  assign show_button_on_header = false
-
-  if current_collection != blank
-    if product_to_show <= items_per_row or current_collection.products.size <= items_per_row
-      assign enable_slider = false
-    endif
-  else
-    if product_to_show <= items_per_row
-      assign enable_slider = false
-    endif
-  endif
 
   assign card_style = section.settings.pcard_layout
   assign image_ratio = section.settings.pcard_image_ratio
@@ -57,8 +46,69 @@
     --row-gap: {{ section.settings.item_gap | plus: 10 }}px;
     --row-gap-mobile: 30px;
     --items: {{ items_per_row }};
-    --section-padding-top: {{ section.settings.padding_top }}px;
-    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #m-section--{{ section.id }} .promotion-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding-block: 10px;
+    list-style: none;
+    cursor: pointer;
+    font-size: {% if section.settings.heading_size == 'h2' %}17px{% else %}15px{% endif %};
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  #m-section--{{ section.id }} .promotion-toggle::-webkit-details-marker { display: none; }
+  #m-section--{{ section.id }} .promotion-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+  #m-section--{{ section.id }} .promotion-toggle svg { flex: none; }
+  #m-section--{{ section.id }} .promotion-toggle__action {
+    margin-inline-start: auto;
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  #m-section--{{ section.id }} .promotion-toggle:hover .promotion-toggle__action {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #m-section--{{ section.id }} details[open] > summary .promotion-show,
+  #m-section--{{ section.id }} details:not([open]) > summary .promotion-hide { display: none; }
+  #m-section--{{ section.id }} details[open] > summary .promotion-chevron { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    #m-section--{{ section.id }} .promotion-chevron { transition: transform .2s ease; }
+  }
+  #m-section--{{ section.id }} .promotion-body {
+    border-top: 1px solid rgba(var(--color-foreground), .14);
+    padding-block: min({{ section.settings.padding_top }}px, 16px) min({{ section.settings.padding_bottom }}px, 20px);
+  }
+  #m-section--{{ section.id }} .promotion-description {
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  #m-section--{{ section.id }} .promotion-single {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  #m-section--{{ section.id }} .promotion-single .m-product-card {
+    display: grid;
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 3vw, 24px);
+  }
+  #m-section--{{ section.id }} .promotion-single .m-product-card__content {
+    margin: 0;
+    padding: 0;
+  }
+  #m-section--{{ section.id }} .promotion-single .m-promotion-card__sizes { gap: 6px; }
+  #m-section--{{ section.id }} .promotion-single .m-promotion-card__size-label {
+    min-width: 44px;
+    padding: 6px 10px;
+    border-radius: 4px;
   }
   .m-product-lightbox::backdrop {
     background: rgba(0, 0, 0, 0.8);
@@ -145,6 +195,17 @@
   }
 </style>
 {% paginate current_collection.products by product_to_show %}
+  {% liquid
+    assign available_products = current_collection.products | where: 'available'
+    if product_to_show <= items_per_row or available_products.size <= items_per_row
+      assign enable_slider = false
+    endif
+    assign single_offer = false
+    if available_products.size == 1
+      assign single_offer = true
+    endif
+  %}
+  {% if available_products.size > 0 or request.design_mode %}
   <section
     id="m-section--{{ section.id }}"
     class="m-section m-featured-collection-section"
@@ -164,26 +225,33 @@
       class="{{ classes }}"
       data-collection-id="{{ current_collection.id }}"
     >
-      <div class="{{ container }} m-section-my m-section-py">
-          {% render 'index-section-header',
-            section_settings: section.settings,
-            show_button_on_header: show_button_on_header,
-            button_style: section.settings.button_style,
-            button_link: current_collection.url,
-            button_size: section.settings.button_size,
-            button_label: section.settings.button_text
-          %}
-
-        <div class="m-product-list m-slider-control-hover-inside m-mixed-layout {% if mobile_disable_slider or enable_slider != true %} m-mixed-layout--mobile-grid{% if use_scroll_mobile %} m-mixed-layout--mobile-scroll{% endif %}{% endif %}">
-          <div class="m-mixed-layout__wrapper{% if enable_slider %} swiper-container{% endif %}">
+      <details class="{{ container }} promotion-disclosure">
+        <summary class="promotion-toggle">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C4 8 5 3 8 3c2 0 3 2 4 5Zm0 0c8 0 7-5 4-5-2 0-3 2-4 5Z"/>
+          </svg>
+          <span>{{ section.settings.heading | default: current_collection.title | default: 'Promotion' | escape }}</span>
+          <span class="promotion-toggle__action">
+            <span class="promotion-show">View offer</span>
+            <span class="promotion-hide">Hide offer</span>
+          </span>
+          <svg class="promotion-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg>
+        </summary>
+        <div class="promotion-body">
+          {% if section.settings.description != blank %}
+            <div class="promotion-description rte m:text-{{ section.settings.header_alignment }}">{{ section.settings.description }}</div>
+          {% endif %}
+        <div class="m-product-list {% if single_offer %}promotion-single{% else %}m-slider-control-hover-inside m-mixed-layout {% if mobile_disable_slider or enable_slider != true %} m-mixed-layout--mobile-grid{% if use_scroll_mobile %} m-mixed-layout--mobile-scroll{% endif %}{% endif %}{% endif %}">
+          <div{% unless single_offer %} class="m-mixed-layout__wrapper{% if enable_slider %} swiper-container{% endif %}"{% endunless %}>
             <div
+              {% unless single_offer %}
               class="m-mixed-layout__inner m:grid m-cols-{{ items_per_row }} m:grid-2-cols md:m:grid-{{ items_per_row | divided_by: 2.0 | ceil }}-cols lg:m:grid-3-cols xl:m:grid-{{ items_per_row }}-cols{% if enable_slider %} swiper-wrapper{% endif %}"
+              {% endunless %}
               data-products-container
             >
               {% if current_collection != blank %}
-                {% assign available_products = current_collection.products | where: "available" %}
                 {% for product in available_products limit: product_to_show %}
-                  <div class="swiper-slide m:column">
+                  <div{% unless single_offer %} class="swiper-slide m:column"{% endunless %}>
                     {% liquid
                       render 'product-card-promotion', product: product, context_collection: current_collection, image_ratio: image_ratio, show_vendor: show_vendor, hide_title: hide_title, index: forloop.index, animated: animated, animation_effect: animation_effect, discount_code: section.settings.discount_code
                     %}
@@ -230,9 +298,23 @@
             %}
           {% endif %}
         </div>
-      </div>
+        </div>
+      </details>
+      {% if enable_slider %}
+        <script>
+          // Swiper cannot measure slides while the disclosure is closed.
+          document.currentScript.previousElementSibling.addEventListener('toggle', function () {
+            if (!this.open) return;
+            this.closest('m-featured-collection').slider?.update();
+            const controls = this.querySelector('.m-slider-controls');
+            const image = this.querySelector('.m-image, .m-placeholder-svg');
+            if (controls && image) controls.style.setProperty('--offset-top', image.clientHeight / 2 + 'px');
+          });
+        </script>
+      {% endif %}
     </m-featured-collection>
   </section>
+  {% endif %}
 {%- endpaginate -%}
 
 {% schema %}
