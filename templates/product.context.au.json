@@ -23,6 +23,16 @@
         "question_Wj7Rzj",
         "question_a6FVz4"
       ]
+    },
+    "main": {
+      "settings": {},
+      "blocks": {
+        "price": {
+          "settings": {
+            "show_import_duties_notice": false
+          }
+        }
+      }
     }
   }
 }
