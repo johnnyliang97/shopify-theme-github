@@ -1,0 +1,23 @@
+{% if template.name == 'page' and template.suffix == 'share-cart' %}
+  <div data-share-cart>
+    <h1>{{ page.title | escape }}</h1>
+    <p role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-status>
+      {% if request.design_mode %}
+        Cart updates are off in the theme editor.
+      {% else %}
+        This link needs JavaScript. If nothing happens, enable JavaScript and reopen the original link.
+      {% endif %}
+    </p>
+    <p data-discount hidden></p>
+    <a href="{{ routes.cart_url | escape }}" data-view>View Cart</a>
+    <button type="button" data-retry hidden>Retry Missing Items</button>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Share cart",
+  "enabled_on": { "templates": ["page"] },
+  "settings": []
+}
+{% endschema %}

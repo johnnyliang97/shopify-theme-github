@@ -1,0 +1,7 @@
+{
+  "layout": "share-cart",
+  "sections": {
+    "main": { "type": "share-cart" }
+  },
+  "order": ["main"]
+}
