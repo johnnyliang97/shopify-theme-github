@@ -132,7 +132,7 @@
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": false,
         "settings": {
-          "greeting_message": "",
+          "greeting_message": "Welcome to Lestyle Boutique.\n\nFor return, refund or any enquires about your order, please contact customercare@lestyle.com.au",
           "show_featured_products": false,
           "featured_products": [],
           "background_color": "#ffffff",
